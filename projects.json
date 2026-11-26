@@ -1,0 +1,29 @@
+[
+  {
+    "title": "[Project Title 1]",
+    "category": "Web App",
+    "year": 2026,
+    "summary": "[1–2 sentences explaining what this project does, the problem it solves, and a concrete highlight or technical challenge.]",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "repoUrl": "https://github.com/[your-username]/[repo-1]",
+    "demoUrl": "https://[your-username].github.io/[repo-1]/"
+  },
+  {
+    "title": "[Project Title 2]",
+    "category": "CLI / Backend",
+    "year": 2026,
+    "summary": "[1–2 sentences describing the tool, API, or automation script and how it works under the hood.]",
+    "tags": ["Python", "SQLite", "REST API"],
+    "repoUrl": "https://github.com/[your-username]/[repo-2]",
+    "demoUrl": ""
+  },
+  {
+    "title": "[Project Title 3]",
+    "category": "Data / ML",
+    "year": 2025,
+    "summary": "[1–2 sentences summarizing the dataset, model, or visualization and what insight or result it produces.]",
+    "tags": ["Python", "Pandas", "Matplotlib"],
+    "repoUrl": "https://github.com/[your-username]/[repo-3]",
+    "demoUrl": ""
+  }
+]

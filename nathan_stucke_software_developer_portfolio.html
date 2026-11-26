@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Your Name] — Software Developer Portfolio</title>
+  <meta name="description" content="Coding project portfolio of [Your Name], featuring software engineering projects, source code, and live demos." />
+  <meta property="og:title" content="[Your Name] — Software Developer Portfolio" />
+  <meta property="og:description" content="Explore coding projects, technical skills, and contact details for [Your Name]." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">[Your Name]</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero container">
+      <p class="eyebrow">[Your Role, e.g., Full-Stack Developer / CS Student]</p>
+      <h1>Hi, I'm [Your Name]. I build clean, practical software.</h1>
+      <p class="hero-copy">
+        [Write a 1–2 sentence intro about what you enjoy building, the languages you focus on, and what you're currently working toward.]
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-secondary" href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer">
+          GitHub Profile
+        </a>
+      </div>
+    </section>
+
+    <section id="projects" class="section container" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="projects-heading">Projects</h2>
+          <p class="section-sub">Loaded automatically from <code>projects.json</code>—edit that file to add or update cards.</p>
+        </div>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter projects by category">
+          <!-- Filter buttons rendered by script.js -->
+        </div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid" aria-live="polite">
+        <p class="status-message">Loading projects…</p>
+      </div>
+    </section>
+
+    <section id="about" class="section container" aria-labelledby="about-heading">
+      <h2 id="about-heading">About &amp; Skills</h2>
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>
+            [Share a short paragraph about your background, how you got into programming, and the kinds of problems you like solving.]
+          </p>
+          <p>
+            [Optional second paragraph: mention what you're learning right now, open-source contributions, or the type of roles/collaborations you're open to.]
+          </p>
+        </div>
+        <div class="skills-panel">
+          <h3>Core Technologies</h3>
+          <ul class="skill-list">
+            <li>[Language 1, e.g., Python]</li>
+            <li>[Language 2, e.g., JavaScript]</li>
+            <li>[Framework / Library]</li>
+            <li>[Database / Tooling]</li>
+            <li>Git &amp; GitHub</li>
+            <li>VS Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container" aria-labelledby="contact-heading">
+      <div class="contact-card">
+        <h2 id="contact-heading">Get in Touch</h2>
+        <p>
+          Interested in collaborating, discussing a project, or chatting about a role? Reach out anytime.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:[your.email@example.com]">Email Me</a>
+          <a class="btn btn-secondary" href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/[your-handle]" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> [Your Name]. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
