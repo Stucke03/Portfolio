@@ -1,22 +1,27 @@
 // ============================================================================
-// Portfolio Starter Script
-// Loads projects from projects.json, renders category filters, and manages theme
+// Portfolio Script (shared by index.html and projects.html)
+// Loads projects from projects.json, supports featured mode, filters, and search
 // ============================================================================
 
 const projectsGrid = document.getElementById("projects-grid");
 const filterBar = document.getElementById("filter-bar");
+const searchInput = document.getElementById("project-search");
+const countEl = document.getElementById("projects-count");
 const themeToggle = document.getElementById("theme-toggle");
 const yearEl = document.getElementById("year");
 
+const mode = projectsGrid?.dataset.projectsMode || "all";
+
 let allProjects = [];
 let activeCategory = "All";
+let searchQuery = "";
 
-// Set dynamic copyright year
+// Dynamic copyright year
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-// Theme management (respects saved preference or OS preference)
+// Theme management
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("portfolio-theme", theme);
@@ -38,7 +43,7 @@ if (themeToggle) {
   });
 }
 
-// Build a single project card safely using DOM nodes
+// Build a single project card using safe DOM nodes
 function createProjectCard(project) {
   const card = document.createElement("article");
   card.className = "project-card";
@@ -50,7 +55,6 @@ function createProjectCard(project) {
   category.textContent = project.category || "Project";
 
   const year = document.createElement("span");
-  year.className = "project-year";
   year.textContent = project.year ? String(project.year) : "";
 
   meta.append(category, year);
@@ -78,7 +82,7 @@ function createProjectCard(project) {
     repoLink.href = project.repoUrl;
     repoLink.target = "_blank";
     repoLink.rel = "noopener noreferrer";
-    repoLink.textContent = "Source Code →";
+    repoLink.textContent = "Source →";
     links.appendChild(repoLink);
   }
 
@@ -95,30 +99,64 @@ function createProjectCard(project) {
   return card;
 }
 
+function getVisibleProjects() {
+  if (mode === "featured") {
+    const featured = allProjects.filter((p) => p.featured);
+    return featured.length > 0 ? featured : allProjects.slice(0, 3);
+  }
+
+  const q = searchQuery.trim().toLowerCase();
+
+  return allProjects.filter((project) => {
+    const matchesCategory =
+      activeCategory === "All" || project.category === activeCategory;
+    if (!matchesCategory) return false;
+    if (!q) return true;
+
+    const haystack = [
+      project.title,
+      project.summary,
+      project.category,
+      ...(project.tags || []),
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return haystack.includes(q);
+  });
+}
+
 function renderProjects() {
+  if (!projectsGrid) return;
   projectsGrid.innerHTML = "";
 
-  const filtered =
-    activeCategory === "All"
-      ? allProjects
-      : allProjects.filter((p) => p.category === activeCategory);
+  const visible = getVisibleProjects();
 
-  if (filtered.length === 0) {
+  if (countEl) {
+    countEl.textContent = `Showing ${visible.length} of ${allProjects.length} projects`;
+  }
+
+  if (visible.length === 0) {
     const msg = document.createElement("p");
     msg.className = "status-message";
-    msg.textContent = "No projects found in this category.";
+    msg.textContent = "No matching projects found.";
     projectsGrid.appendChild(msg);
     return;
   }
 
-  filtered.forEach((project) => {
+  visible.forEach((project) => {
     projectsGrid.appendChild(createProjectCard(project));
   });
 }
 
 function renderFilters() {
+  if (!filterBar) return;
   filterBar.innerHTML = "";
-  const categories = ["All", ...new Set(allProjects.map((p) => p.category).filter(Boolean))];
+
+  const categories = [
+    "All",
+    ...new Set(allProjects.map((p) => p.category).filter(Boolean)),
+  ];
 
   categories.forEach((cat) => {
     const btn = document.createElement("button");
@@ -134,7 +172,16 @@ function renderFilters() {
   });
 }
 
+if (searchInput) {
+  searchInput.addEventListener("input", (event) => {
+    searchQuery = event.target.value;
+    renderProjects();
+  });
+}
+
 async function loadProjects() {
+  if (!projectsGrid) return;
+
   try {
     const response = await fetch("./projects.json");
     if (!response.ok) {
@@ -148,7 +195,7 @@ async function loadProjects() {
     const msg = document.createElement("p");
     msg.className = "status-message";
     msg.textContent =
-      "Could not load projects.json. If you opened index.html directly as a file, run it with VS Code's Live Server extension instead.";
+      "Could not load projects.json. Preview the site with VS Code's Live Server extension instead of opening the HTML file directly.";
     projectsGrid.appendChild(msg);
     console.error("Failed to load projects.json:", error);
   }

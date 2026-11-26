@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathan Stucke — Developer Portfolio</title>
+  <meta name="description" content="Coding project portfolio of Nathan Stucke, featuring selected software projects, source code, and contact details." />
+  <meta property="og:title" content="Nathan Stucke — Developer Portfolio" />
+  <meta property="og:description" content="Explore selected coding projects and technical skills for Nathan Stucke." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Nathan Stucke</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <p class="eyebrow">Software Developer</p>
+      <h1>Nathan Stucke</h1>
+      <p class="hero-copy">
+        [Write a concise 1–2 sentence intro about what you build, the languages you focus on, and what you're working toward.]
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="projects.html">View All Projects</a>
+        <a class="btn btn-ghost" href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer">
+          GitHub &nearr;
+        </a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="featured-heading">
+      <div class="section-head">
+        <h2 id="featured-heading">Selected Work</h2>
+        <a class="section-link" href="projects.html">All projects &rarr;</a>
+      </div>
+
+      <div id="projects-grid" class="projects-grid" data-projects-mode="featured" aria-live="polite">
+        <p class="status-message">Loading projects…</p>
+      </div>
+    </section>
+
+    <section id="about" class="section container" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>
+            [Share a short paragraph about your background, how you got into coding, and the kinds of problems you enjoy solving.]
+          </p>
+          <p>
+            [Optional second paragraph: mention what you're currently learning or the roles and collaborations you're open to.]
+          </p>
+        </div>
+        <div class="skills-block">
+          <h3>Technologies</h3>
+          <ul class="skill-list">
+            <li>[Language 1]</li>
+            <li>[Language 2]</li>
+            <li>[Framework]</li>
+            <li>[Database]</li>
+            <li>Git &amp; GitHub</li>
+            <li>VS Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container" aria-labelledby="contact-heading">
+      <div class="contact-band">
+        <div>
+          <h2 id="contact-heading">Get in touch</h2>
+          <p>Open to collaborating on projects, internships, and software roles.</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:[your.email@example.com]">Email</a>
+          <a class="btn btn-ghost" href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/[your-handle]" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Nathan Stucke</p>
+      <a href="projects.html">Projects</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
