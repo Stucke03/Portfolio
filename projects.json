@@ -1,29 +1,22 @@
 [
   {
-    "title": "[Project Title 1]",
-    "category": "Web App",
+    "title": "How Did They Hack That?",
+    "category": "Cybersecurity",
     "year": 2026,
-    "summary": "[1–2 sentences explaining what this project does, the problem it solves, and a concrete highlight or technical challenge.]",
-    "tags": ["HTML", "CSS", "JavaScript"],
-    "repoUrl": "https://github.com/[your-username]/[repo-1]",
-    "demoUrl": "https://[your-username].github.io/[repo-1]/"
+    "featured": true,
+    "summary": "An interactive, browser-based cybersecurity learning suite with HTML5 Canvas attack-and-defense visualizations, technical log inspectors, and quizzes covering 6 attack patterns (DDoS, SQLi, XSS, Phishing, MitM, Ransomware) and 5 real-world breach case studies.",
+    "tags": ["TypeScript", "Vite", "Tailwind CSS", "HTML5 Canvas", "Zod"],
+    "repoUrl": "https://github.com/Stucke03/How_Did_They_Hack_That",
+    "demoUrl": "https://stucke03.github.io/How_Did_They_Hack_That/"
   },
   {
-    "title": "[Project Title 2]",
-    "category": "CLI / Backend",
+    "title": "DDoS Anatomy — Interactive Slide Deck",
+    "category": "Cybersecurity",
     "year": 2026,
-    "summary": "[1–2 sentences describing the tool, API, or automation script and how it works under the hood.]",
-    "tags": ["Python", "SQLite", "REST API"],
-    "repoUrl": "https://github.com/[your-username]/[repo-2]",
-    "demoUrl": ""
-  },
-  {
-    "title": "[Project Title 3]",
-    "category": "Data / ML",
-    "year": 2025,
-    "summary": "[1–2 sentences summarizing the dataset, model, or visualization and what insight or result it produces.]",
-    "tags": ["Python", "Pandas", "Matplotlib"],
-    "repoUrl": "https://github.com/[your-username]/[repo-3]",
-    "demoUrl": ""
+    "featured": true,
+    "summary": "An interactive educational slide deck breaking down how Distributed Denial-of-Service attacks work—covering botnets, amplification vectors, SYN/HTTP floods, and layered mitigation.",
+    "tags": ["HTML", "Tailwind CSS", "JavaScript"],
+    "repoUrl": "https://github.com/Stucke03/Portfolio/blob/main/ddos_anatomy_interactive_educational_slide_deck.html",
+    "demoUrl": "./ddos_anatomy_interactive_educational_slide_deck.html"
   }
 ]
