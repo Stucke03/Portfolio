@@ -8,15 +8,5 @@
     "tags": ["TypeScript", "Vite", "Tailwind CSS", "HTML5 Canvas", "Zod"],
     "repoUrl": "https://github.com/Stucke03/How_Did_They_Hack_That",
     "demoUrl": "https://stucke03.github.io/How_Did_They_Hack_That/"
-  },
-  {
-    "title": "DDoS Anatomy — Interactive Slide Deck",
-    "category": "Cybersecurity",
-    "year": 2026,
-    "featured": true,
-    "summary": "An interactive educational slide deck breaking down how Distributed Denial-of-Service attacks work—covering botnets, amplification vectors, SYN/HTTP floods, and layered mitigation.",
-    "tags": ["HTML", "Tailwind CSS", "JavaScript"],
-    "repoUrl": "https://github.com/Stucke03/Portfolio/blob/main/ddos_anatomy_interactive_educational_slide_deck.html",
-    "demoUrl": "./ddos_anatomy_interactive_educational_slide_deck.html"
   }
 ]
