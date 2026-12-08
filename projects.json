@@ -17,5 +17,15 @@
     "summary": "An interactive 60fps HTML5 Canvas playground for exploring A*, Dijkstra, BFS, QuickSort, and MergeSort with deterministic step-by-step playback, timeline scrubbing, weighted terrain and graph builders, and logarithmic speed controls.",
     "tags": ["TypeScript", "React", "Vite", "HTML5 Canvas", "Vitest"],
     "repoUrl": "https://github.com/Stucke03/Sorting_And_Pathfinding_Visualizer"
+  },
+  {
+    "title": "SQL Query Visualizer",
+    "category": "Databases",
+    "year": 2026,
+    "featured": true,
+    "summary": "An interactive relational SQL execution playground showing how INNER/LEFT/RIGHT/FULL OUTER JOINs, GROUP BY aggregations, WHERE/HAVING filters, and B+Tree indexes prune and combine sample tables step by step with animated SVG join wires and live cost comparisons.",
+    "tags": ["JavaScript", "HTML & CSS", "SVG", "SQL Parser", "B+Tree"],
+    "repoUrl": "https://github.com/Stucke03/SQL-Query-Visualizer",
+    "demoUrl": "https://stucke03.github.io/SQL-Query-Visualizer/"
   }
 ]
