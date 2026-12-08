@@ -89,16 +89,143 @@
     </section>
 
     <section id="contact" class="section container" aria-labelledby="contact-heading">
-      <div class="contact-band">
-        <div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Contact</p>
           <h2 id="contact-heading">Get in touch</h2>
-          <p>Open to collaborating on projects, internships, and software roles.</p>
+          <p class="contact-lead">
+            Open to collaborating on projects, internships, and software engineering roles. Reach out directly or send a message using the form.
+          </p>
+
+          <div class="contact-methods" role="list">
+            <div class="contact-method" role="listitem">
+              <div class="contact-method-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <div class="contact-method-body">
+                <span class="contact-method-label">Email</span>
+                <a class="contact-method-value" href="mailto:nathan@rot26.net">nathan@rot26.net</a>
+              </div>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy="nathan@rot26.net"
+                aria-label="Copy email address"
+              >
+                <span class="copy-btn-text">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-method" role="listitem">
+              <div class="contact-method-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div class="contact-method-body">
+                <span class="contact-method-label">Phone</span>
+                <a class="contact-method-value" href="tel:+17204121946">720-412-1946</a>
+              </div>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy="720-412-1946"
+                aria-label="Copy phone number"
+              >
+                <span class="copy-btn-text">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-socials" aria-label="Social profiles">
+            <a
+              class="social-link"
+              href="https://github.com/Stucke03"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+              <span>GitHub</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              class="social-link"
+              href="https://www.linkedin.com/in/nathan-stucke/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
         </div>
-        <div class="contact-links">
-          <a class="btn btn-primary" href="https://github.com/Stucke03" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nathan-stucke/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-          <a class="btn btn-ghost" href="mailto:nathan@rot26.net">nathan@rot26.net</a>
-          <a class="btn btn-ghost" href="tel:+17204121946">720-412-1946</a>
+
+        <div class="contact-form-card">
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">Name</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  placeholder="Jane Doe"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="contact-email">Email</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  placeholder="jane@company.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject">Subject</label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                placeholder="Project inquiry, internship, or role"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                placeholder="Tell me a bit about what you're working on..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send Message</button>
+              <span class="form-hint">Opens your default email client</span>
+            </div>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
         </div>
       </div>
     </section>
