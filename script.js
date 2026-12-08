@@ -202,3 +202,87 @@ async function loadProjects() {
 }
 
 loadProjects();
+
+// Copy-to-clipboard buttons in Contact section
+document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+  const labelEl = btn.querySelector(".copy-btn-text");
+  let resetTimer = null;
+
+  btn.addEventListener("click", async () => {
+    const value = btn.getAttribute("data-copy");
+    if (!value) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      btn.classList.add("is-copied");
+      if (labelEl) labelEl.textContent = "Copied";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        if (labelEl) labelEl.textContent = "Copy";
+      }, 1800);
+    } catch {
+      if (labelEl) labelEl.textContent = "Failed";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        if (labelEl) labelEl.textContent = "Copy";
+      }, 1800);
+    }
+  });
+});
+
+// Contact form validation and mailto composition
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+if (contactForm && formStatus) {
+  const nameInput = document.getElementById("contact-name");
+  const emailInput = document.getElementById("contact-email");
+  const subjectInput = document.getElementById("contact-subject");
+  const messageInput = document.getElementById("contact-message");
+
+  const clearInvalid = (el) => el?.removeAttribute("aria-invalid");
+  [nameInput, emailInput, messageInput].forEach((el) => {
+    el?.addEventListener("input", () => clearInvalid(el));
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = nameInput?.value.trim() || "";
+    const email = emailInput?.value.trim() || "";
+    const subject = subjectInput?.value.trim() || "Portfolio inquiry";
+    const message = messageInput?.value.trim() || "";
+
+    let hasError = false;
+    if (!name) {
+      nameInput?.setAttribute("aria-invalid", "true");
+      hasError = true;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailInput?.setAttribute("aria-invalid", "true");
+      hasError = true;
+    }
+    if (!message) {
+      messageInput?.setAttribute("aria-invalid", "true");
+      hasError = true;
+    }
+
+    if (hasError) {
+      formStatus.hidden = false;
+      formStatus.classList.add("is-error");
+      formStatus.textContent = "Please fill in your name, a valid email address, and a message.";
+      return;
+    }
+
+    formStatus.classList.remove("is-error");
+    const body = `From: ${name} (${email})\n\n${message}`;
+    const mailtoUrl = `mailto:nathan@rot26.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+
+    formStatus.hidden = false;
+    formStatus.textContent = "Opening your email client with the message pre-filled. If nothing opens, email nathan@rot26.net directly.";
+    contactForm.reset();
+  });
+}
