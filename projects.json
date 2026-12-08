@@ -1,0 +1,12 @@
+[
+  {
+    "title": "How Did They Hack That?",
+    "category": "Cybersecurity",
+    "year": 2026,
+    "featured": true,
+    "summary": "An interactive, browser-based cybersecurity learning suite with HTML5 Canvas attack-and-defense visualizations, technical log inspectors, and quizzes covering 6 attack patterns (DDoS, SQLi, XSS, Phishing, MitM, Ransomware) and 5 real-world breach case studies.",
+    "tags": ["TypeScript", "Vite", "Tailwind CSS", "HTML5 Canvas", "Zod"],
+    "repoUrl": "https://github.com/Stucke03/How_Did_They_Hack_That",
+    "demoUrl": "https://stucke03.github.io/How_Did_They_Hack_That/"
+  }
+]
