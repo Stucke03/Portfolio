@@ -8,5 +8,14 @@
     "tags": ["TypeScript", "Vite", "Tailwind CSS", "HTML5 Canvas", "Zod"],
     "repoUrl": "https://github.com/Stucke03/How_Did_They_Hack_That",
     "demoUrl": "https://stucke03.github.io/How_Did_They_Hack_That/"
+  },
+  {
+    "title": "Sorting & Pathfinding Algorithm Playground",
+    "category": "Algorithms",
+    "year": 2026,
+    "featured": true,
+    "summary": "An interactive 60fps HTML5 Canvas playground for exploring A*, Dijkstra, BFS, QuickSort, and MergeSort with deterministic step-by-step playback, timeline scrubbing, weighted terrain and graph builders, and logarithmic speed controls.",
+    "tags": ["TypeScript", "React", "Vite", "HTML5 Canvas", "Vitest"],
+    "repoUrl": "https://github.com/Stucke03/Sorting_And_Pathfinding_Visualizer"
   }
 ]
