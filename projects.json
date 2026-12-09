@@ -27,5 +27,15 @@
     "tags": ["JavaScript", "HTML & CSS", "SVG", "SQL Parser", "B+Tree"],
     "repoUrl": "https://github.com/Stucke03/SQL-Query-Visualizer",
     "demoUrl": "https://stucke03.github.io/SQL-Query-Visualizer/"
+  },
+  {
+    "title": "GitHub Repo Health Dashboard",
+    "category": "Developer Tools",
+    "year": 2026,
+    "featured": true,
+    "summary": "A client-side diagnostics dashboard that pulls live GitHub REST API telemetry to score public repositories on README quality, CI/CD workflow reliability, and issue response time, with username repository browsing, side-by-side comparisons, and JSON/Markdown report exports.",
+    "tags": ["JavaScript", "HTML & CSS", "GitHub REST API", "SVG", "GitHub Pages"],
+    "repoUrl": "https://github.com/Stucke03/GitHub-Repo-Health-Dashboard",
+    "demoUrl": "https://stucke03.github.io/GitHub-Repo-Health-Dashboard/"
   }
 ]
