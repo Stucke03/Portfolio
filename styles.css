@@ -710,6 +710,15 @@ textarea:focus-visible {
   font-family: inherit;
 }
 
+.form-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hp-field {
+  display: none;
+}
+
 .form-hint {
   font-size: 0.8rem;
   color: var(--text-muted);

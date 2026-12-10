@@ -231,7 +231,7 @@ document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
   });
 });
 
-// Contact form validation and mailto composition
+// Contact form validation and direct submission via FormSubmit
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
@@ -240,19 +240,22 @@ if (contactForm && formStatus) {
   const emailInput = document.getElementById("contact-email");
   const subjectInput = document.getElementById("contact-subject");
   const messageInput = document.getElementById("contact-message");
+  const honeyInput = document.getElementById("contact-honey");
+  const submitBtn = document.getElementById("contact-submit");
 
   const clearInvalid = (el) => el?.removeAttribute("aria-invalid");
   [nameInput, emailInput, messageInput].forEach((el) => {
     el?.addEventListener("input", () => clearInvalid(el));
   });
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = nameInput?.value.trim() || "";
     const email = emailInput?.value.trim() || "";
     const subject = subjectInput?.value.trim() || "Portfolio inquiry";
     const message = messageInput?.value.trim() || "";
+    const honey = honeyInput?.value || "";
 
     let hasError = false;
     if (!name) {
@@ -275,14 +278,57 @@ if (contactForm && formStatus) {
       return;
     }
 
+    formStatus.hidden = true;
     formStatus.classList.remove("is-error");
-    const body = `From: ${name} (${email})\n\n${message}`;
-    const mailtoUrl = `mailto:nathan@rot26.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    window.location.href = mailtoUrl;
+    const defaultBtnText = submitBtn?.textContent || "Send Message";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
 
-    formStatus.hidden = false;
-    formStatus.textContent = "Opening your email client with the message pre-filled. If nothing opens, email nathan@rot26.net directly.";
-    contactForm.reset();
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/nathan@rot26.net", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          _subject: subject,
+          message,
+          _honey: honey,
+          _captcha: "false",
+          _template: "table",
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const succeeded =
+        response.ok && (data.success === true || data.success === "true");
+
+      if (!succeeded) {
+        throw new Error(data.message || `Request failed (${response.status})`);
+      }
+
+      formStatus.hidden = false;
+      formStatus.classList.remove("is-error");
+      formStatus.textContent = "Message sent! Thanks for reaching out — I'll get back to you soon.";
+      contactForm.reset();
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      formStatus.hidden = false;
+      formStatus.classList.add("is-error");
+      formStatus.textContent =
+        "Could not send message right now. Please try again or email nathan@rot26.net directly.";
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    }
   });
 }
