@@ -45,7 +45,8 @@
     "featured": true,
     "summary": "A collaborative web application built for CS312 featuring an interactive color coordinate grid generator, dynamic palette and swatch selection with duplicate-color validation, and printable views.",
     "tags": ["PHP", "HTML & CSS", "JavaScript", "Dynamic CSS"],
-    "repoUrl": "https://github.com/Stucke03/ColorTheory"
+    "repoUrl": "https://github.com/Stucke03/ColorTheory",
+    "demoUrl": "https://stucke03.github.io/ColorTheory/"
   },
   {
     "title": "Hands-Free Photo Capture",
