@@ -37,5 +37,23 @@
     "tags": ["JavaScript", "HTML & CSS", "GitHub REST API", "SVG", "GitHub Pages"],
     "repoUrl": "https://github.com/Stucke03/GitHub-Repo-Health-Dashboard",
     "demoUrl": "https://stucke03.github.io/GitHub-Repo-Health-Dashboard/"
+  },
+  {
+    "title": "ColorTheory",
+    "category": "Web Development",
+    "year": 2026,
+    "featured": true,
+    "summary": "A collaborative web application built for CS312 featuring an interactive color coordinate grid generator, dynamic palette and swatch selection with duplicate-color validation, and printable views.",
+    "tags": ["PHP", "HTML & CSS", "JavaScript", "Dynamic CSS"],
+    "repoUrl": "https://github.com/Stucke03/ColorTheory"
+  },
+  {
+    "title": "Hands-Free Photo Capture",
+    "category": "Mobile Apps",
+    "year": 2025,
+    "featured": true,
+    "summary": "An iOS camera application built to study hands-free photo interaction methods—comparing smile detection, V-sign hand-gesture detection, countdown timer, and remote shutter trigger modes using Apple's Vision framework.",
+    "tags": ["Swift", "SwiftUI", "AVFoundation", "Apple Vision", "Photos"],
+    "repoUrl": "https://github.com/Stucke03/photo-capture"
   }
 ]
