@@ -1,5 +1,15 @@
 [
   {
+    "title": "Firewall Rule Simulator",
+    "category": "Cybersecurity",
+    "year": 2026,
+    "featured": true,
+    "summary": "An interactive, 100% client-side iptables and UFW firewall workbench with live CLI parsing and dual-syntax translation, rule reordering, shadowed-rule conflict detection, and step-by-step packet evaluation tracing.",
+    "tags": ["JavaScript", "HTML & CSS", "iptables", "UFW", "GitHub Pages"],
+    "repoUrl": "https://github.com/Stucke03/Firewall-Rule-Simulator",
+    "demoUrl": "https://stucke03.github.io/Firewall-Rule-Simulator/"
+  },
+  {
     "title": "Password Strength & Entropy Analyzer",
     "category": "Cybersecurity",
     "year": 2026,
