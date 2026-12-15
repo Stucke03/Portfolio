@@ -1,5 +1,15 @@
 [
   {
+    "title": "Password Strength & Entropy Analyzer",
+    "category": "Cybersecurity",
+    "year": 2026,
+    "featured": true,
+    "summary": "A 100% client-side password security lab with dynamic-programming token anatomy, breached-pattern & l33t/spatial/sequence detection, realistic vs. naive entropy comparison, 5-scenario crack-time estimation, zxcvbn-style feedback, and opt-in HIBP k-Anonymity checking.",
+    "tags": ["JavaScript", "HTML & CSS", "Web Crypto API", "Entropy", "GitHub Pages"],
+    "repoUrl": "https://github.com/Stucke03/Password-Strength-Entropy-Analyzer",
+    "demoUrl": "https://stucke03.github.io/Password-Strength-Entropy-Analyzer/"
+  },
+  {
     "title": "How Did They Hack That?",
     "category": "Cybersecurity",
     "year": 2026,
