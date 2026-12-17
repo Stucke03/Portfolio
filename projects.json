@@ -1,5 +1,15 @@
 [
   {
+    "title": "ATS Resume Scanner",
+    "category": "Developer Tools",
+    "year": 2026,
+    "featured": true,
+    "summary": "A 100% client-side, zero-cost ATS resume audit and tailoring workbench with PDF/DOCX layout parseability diagnostics, exact vs. synonym keyword coverage, TF-IDF semantic fit, bullet quantification checks, vendor simulations, and a live side-by-side score editor.",
+    "tags": ["JavaScript", "HTML & CSS", "PDF.js", "NLP / TF-IDF", "GitHub Pages"],
+    "repoUrl": "https://github.com/Stucke03/ATS-Resume-Scanner",
+    "demoUrl": "https://stucke03.github.io/ATS-Resume-Scanner/"
+  },
+  {
     "title": "Firewall Rule Simulator",
     "category": "Cybersecurity",
     "year": 2026,
